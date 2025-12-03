@@ -1,0 +1,45 @@
+<div class="bg-blue-200 text-black max-w-128">
+  <form (submit)="login()" class="flex flex-col p-8 gap-8">
+    <input class="border p-2" type="text" placeholder="Usuario" [field]="loginForm.username" />
+    <input
+      class="border p-2"
+      type="password"
+      placeholder="Contraseña"
+      [field]="loginForm.password"
+    />
+    <input
+      class="border p-2"
+      type="email"
+      placeholder="Email | opcional"
+      [field]="loginForm.more.email"
+    />
+    <input
+      class="border p-2"
+      type="text"
+      placeholder="Phone | opcional"
+      [field]="loginForm.more.phone"
+    />
+    <button class="border p-2 rounded-xl" type="submit">Iniciar Sesión</button>
+  </form>
+
+  <div class="flex flex-col p-8 gap-2">
+    <button (click)="setUserSusana()" class="border p-2 rounded-xl">Asignar usuario Susana</button>
+    <button (click)="defaultPassword()" class="border p-2 rounded-xl">Contraseña default</button>
+  </div>
+
+  <div class="text-xl">
+    Resultado del formulario:
+    <br />
+    <!-- El resultado lo podemos emitir de dos formas 
+     Por la sinal original -->
+    Nombre: <span> {{ loginModel().username }} </span>
+    <br />
+    <!-- Por la signal del loginForm -->
+    Password: <span>{{ loginForm.password().value() }}</span>
+
+    <br />
+    Email: <span> {{ loginModel().more.email }} </span>
+    <br />
+    Phone: <span> {{ loginForm.more.phone().value() }} </span>
+  </div>
+</div>
