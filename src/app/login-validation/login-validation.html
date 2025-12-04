@@ -1,0 +1,80 @@
+<div class="bg-blue-200 text-black max-w-128">
+  <form class="flex flex-col p-8 gap-8">
+    <input class="border p-2" type="text" placeholder="Usuario" [field]="registerForm.username" />
+    @if(registerForm.username().touched() && registerForm.username().invalid()) { @for(error of
+    registerForm.username().errors(); track error) {
+    <p class="text-red-500">{{ error.message }}</p>
+    } } @else if (registerForm.username().touched() && registerForm.username().pending()) {
+    <p>Se esta verificando el usuario</p>
+    }
+
+    <input
+      class="border p-2"
+      type="password"
+      placeholder="Contraseña"
+      [field]="registerForm.password"
+    />
+    @if(registerForm.password().touched() && registerForm.password().invalid()) { @for(error of
+    registerForm.password().errors(); track error) {
+    <p class="text-red-500">{{ error.message }}</p>
+    } }
+
+    <input
+      class="border p-2"
+      type="password"
+      placeholder="Confirmar contraseña"
+      [field]="registerForm.confirmPassword"
+    />
+    @if(registerForm.confirmPassword().touched() && registerForm.confirmPassword().invalid()) {
+    @for(error of registerForm.confirmPassword().errors(); track error) {
+    <p class="text-red-500">{{ error.message }}</p>
+    } }
+
+    <input class="border p-2" type="number" placeholder="Edad" [field]="registerForm.age" />
+    @if(registerForm.age().touched() && registerForm.age().invalid()) { @for(error of
+    registerForm.age().errors(); track error) {
+    <p class="text-red-500">{{ error.message }}</p>
+    } } @if(!registerForm.documentNumber().hidden()) {
+    <input
+      class="border p-2"
+      type="text"
+      placeholder="Numero de documento"
+      [field]="registerForm.documentNumber"
+    />
+    } @if(registerForm.documentNumber().touched() && registerForm.documentNumber().invalid()) {
+    @for(error of registerForm.documentNumber().errors(); track error) {
+    <p class="text-red-500">{{ error.message }}</p>
+    } }
+
+    <input
+      class="border p-2"
+      type="number"
+      placeholder="Tamaño de texto"
+      [field]="registerForm.more.size"
+    />
+    @if(registerForm.more.size().touched() && registerForm.more.size().invalid()) { @for(error of
+    registerForm.more.size().errors(); track error) {
+    <p class="text-red-500">{{ error.message }}</p>
+    } }
+
+    <textarea
+      class="border p-2"
+      placeholder="Tamaño de texto"
+      [field]="registerForm.more.description"
+    ></textarea>
+    @if(registerForm.more.description().touched() && registerForm.more.description().invalid()) {
+    @for(error of registerForm.more.description().errors(); track error) {
+    <p class="text-red-500">{{ error.message }}</p>
+    } }
+
+    <button class="border p-2 rounded-xl" (click)="register()" type="button">
+      Registrar usuario
+    </button>
+  </form>
+
+  <pre>
+    <code>
+        {{ registerModel() | json }}
+    </code>
+  </pre>
+</div>

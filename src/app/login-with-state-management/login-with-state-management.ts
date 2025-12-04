@@ -33,12 +33,7 @@ export class LoginWithStateManagement {
     required(schemaPath.username, { message: 'El usuario es obligatorio' });
     required(schemaPath.password, { message: 'La contraseña es obligatoria' });
     // email(schemaPath.more.email, { message: 'El formato del email no es valido' });
-    validate(schemaPath.more.email, ({ value }) => {
-      console.log('Email value: ', value());
-      setTimeout(() => {}, 4000);
-      // retornar null es que todo esta correcto
-      return null;
-    });
+
     // Esto es para la otra seccion de validators custom
     validateHttp(schemaPath.more.email, {
       request: ({ value }) => `https://pokeapi.co/api/v2/pokemon/${value()}`,
