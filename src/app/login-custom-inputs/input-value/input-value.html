@@ -1,0 +1,31 @@
+<div class="flex flex-col">
+  <input
+    class="border p-2 w-64"
+    type="text"
+    [value]="value()"
+    (input)="value.set($event.target.value); dirty.set(true)"
+    placeholder="Custom string input"
+    [disabled]="disabled()"
+    [readOnly]="readonly()"
+    (blur)="touched.set(true)"
+  />
+
+  @if(invalid()) {
+  <span>El input es invalido</span>
+  @for(error of errors(); track error) {
+  <p class="text-red-500">{{ error.message }}</p>
+  } } @if(touched()) {
+  <span>El input fue tocado</span>
+  } @if(dirty()) {
+  <span>El input fue modificado</span>
+  } @if(readonly()) {
+  <span>El input es readonly</span>
+  } @if(disabled()) {
+  <span>El inpute esta disabled</span>
+  <div class="disabled-reasons">
+    @for (reason of disabledReasons(); track reason) {
+    <span>{{ reason.message }}</span>
+    }
+  </div>
+  } Contenido del min {{ minLength() }} Valor del required {{ required() }}
+</div>

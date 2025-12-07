@@ -1,0 +1,21 @@
+<div class="bg-blue-200 text-black max-w-128 mt-24">
+  <h1 class="text-4xl">CUSTOM CONTROLS</h1>
+
+  <form class="flex flex-col items-center gap-8">
+    <!-- Los inputs de tipo value, nos sirver para todo tipo de dato a excepcion de boleanos -->
+    <app-input-value [field]="form.username" />
+    <app-input-checkbox [field]="form.isActive" />
+    <app-input-display [field]="form.money" />
+  </form>
+
+  <div class="flex gap-4 mt-8">
+    <button class="w-full border p-2" type="button" (click)="verifyForm()">Es valido?</button>
+    <button class="w-full border p-2" type="button" (click)="resetForm()">Reset Form</button>
+  </div>
+
+  <pre>
+    <code>
+        {{ formModel() | json }}
+    </code>
+</pre>
+</div>
